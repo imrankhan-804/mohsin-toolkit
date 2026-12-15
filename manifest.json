@@ -1,17 +1,20 @@
 {
+  "id": "./",
   "name": "Mohsin Toolkit",
-  "short_name": "Mohsin Toolkit",
-  "description": "My personal apps and tools hub",
-  "start_url": "/",
+  "short_name": "Toolkit",
+  "description": "A modern hub for useful apps, AI services, web utilities and downloads.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#0284c7",
-  "orientation": "portrait",
+  "background_color": "#080e1c",
+  "theme_color": "#080e1c",
+  "orientation": "any",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/1000/1000997.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }

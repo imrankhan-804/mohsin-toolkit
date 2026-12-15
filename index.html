@@ -1,603 +1,96 @@
-index.html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Mohsin Toolkit</title>
-
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0284c7">
-
-<style>
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
-font-family:Arial,sans-serif
-}
-
-body{
-background:#070b14;
-color:#fff;
-min-height:100vh
-}
-
-header{
-padding:35px 18px;
-text-align:center;
-background:linear-gradient(135deg,#0f172a,#172554);
-border-bottom:1px solid #263247
-}
-
-.logo{
-font-size:32px;
-font-weight:bold;
-color:#38bdf8
-}
-
-.subtitle{
-color:#94a3b8;
-margin-top:8px
-}
-
-.search{
-max-width:650px;
-margin:25px auto 0
-}
-
-.search input{
-width:100%;
-padding:15px 20px;
-border-radius:30px;
-border:1px solid #334155;
-background:#111827;
-color:#fff;
-outline:none;
-font-size:16px
-}
-
-.install-btn{
-display:none;
-margin:18px auto 0;
-padding:12px 22px;
-border:0;
-border-radius:25px;
-background:#0284c7;
-color:#fff;
-font-weight:bold;
-cursor:pointer
-}
-
-.categories{
-display:flex;
-gap:10px;
-overflow-x:auto;
-padding:18px;
-max-width:1200px;
-margin:auto
-}
-
-.categories button{
-border:1px solid #334155;
-background:#111827;
-color:white;
-padding:10px 17px;
-border-radius:25px;
-white-space:nowrap;
-cursor:pointer
-}
-
-.categories button:hover{
-background:#0284c7
-}
-
-.container{
-max-width:1200px;
-margin:auto;
-padding:10px 20px 60px
-}
-
-.section{
-margin-top:30px
-}
-
-.section h2{
-margin-bottom:16px;
-font-size:22px
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:17px
-}
-
-.card{
-background:#101827;
-border:1px solid #263247;
-border-radius:18px;
-padding:20px;
-transition:.2s
-}
-
-.card:hover{
-transform:translateY(-5px);
-border-color:#38bdf8
-}
-
-.icon{
-font-size:35px;
-margin-bottom:12px
-}
-
-.card h3{
-margin-bottom:8px
-}
-
-.card p{
-color:#94a3b8;
-font-size:14px;
-line-height:1.5;
-min-height:42px
-}
-
-.card a{
-display:block;
-margin-top:16px;
-padding:11px;
-background:#0284c7;
-color:#fff;
-text-align:center;
-text-decoration:none;
-border-radius:10px;
-font-weight:bold
-}
-
-.card a:hover{
-background:#0369a1
-}
-
-.noresult{
-display:none;
-text-align:center;
-color:#94a3b8;
-padding:40px
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#64748b;
-border-top:1px solid #1e293b
-}
-
-@media(max-width:500px){
-
-.logo{
-font-size:27px
-}
-
-.grid{
-grid-template-columns:1fr
-}
-
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090f1e">
+  <meta name="description" content="Mohsin Toolkit — a modern hub for useful apps, AI, web utilities and downloads.">
+  <title>Mohsin Toolkit — All your tools, one place</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-
-<header>
-
-<div class="logo">🛠️ Mohsin Toolkit</div>
-
-<div class="subtitle">
-Your Personal Apps & Tools Hub
-</div>
-
-<div class="search">
-<input
-id="search"
-type="text"
-placeholder="🔍 Search anything..."
-onkeyup="searchTools()">
-</div>
-
-<button id="installBtn" class="install-btn">
-📱 Install Mohsin Toolkit
-</button>
-
-</header>
-
-
-<div class="categories">
-
-<button onclick="filterTools('all')">🏠 All</button>
-<button onclick="filterTools('apps')">📱 Apps</button>
-<button onclick="filterTools('ai')">🤖 AI</button>
-<button onclick="filterTools('gaming')">🎮 Gaming</button>
-<button onclick="filterTools('web')">🛠️ Web Tools</button>
-<button onclick="filterTools('downloads')">📥 Downloads</button>
-<button onclick="filterTools('links')">🔗 Links</button>
-
-</div>
-
-
-<main class="container">
-
-
-<div class="section">
-
-<h2>📱 Useful Apps</h2>
-
-<div class="grid">
-
-<div class="card" data-category="apps">
-<div class="icon">▶️</div>
-<h3>YouTube</h3>
-<p>Watch videos and explore YouTube.</p>
-<a href="https://www.youtube.com/" target="_blank">Open YouTube</a>
-</div>
-
-<div class="card" data-category="apps">
-<div class="icon">☁️</div>
-<h3>Google Drive</h3>
-<p>Store and manage your files.</p>
-<a href="https://drive.google.com/" target="_blank">Open Drive</a>
-</div>
-
-<div class="card" data-category="apps">
-<div class="icon">📧</div>
-<h3>Gmail</h3>
-<p>Open your Gmail inbox.</p>
-<a href="https://mail.google.com/" target="_blank">Open Gmail</a>
-</div>
-
-<div class="card" data-category="apps">
-<div class="icon">▶️</div>
-<h3>YouTube Studio</h3>
-<p>Manage your YouTube channel.</p>
-<a href="https://studio.youtube.com/" target="_blank">Open Studio</a>
-</div>
-
-</div>
-</div>
-
-
-<div class="section">
-
-<h2>🤖 AI Tools</h2>
-
-<div class="grid">
-
-<div class="card" data-category="ai">
-<div class="icon">🤖</div>
-<h3>ChatGPT</h3>
-<p>AI assistant for questions and ideas.</p>
-<a href="https://chatgpt.com/" target="_blank">Open ChatGPT</a>
-</div>
-
-<div class="card" data-category="ai">
-<div class="icon">🎨</div>
-<h3>Canva</h3>
-<p>Create designs and graphics.</p>
-<a href="https://www.canva.com/" target="_blank">Open Canva</a>
-</div>
-
-<div class="card" data-category="ai">
-<div class="icon">🖼️</div>
-<h3>Remove Background</h3>
-<p>Automatically remove image backgrounds.</p>
-<a href="https://www.remove.bg/" target="_blank">Open Tool</a>
-</div>
-
-</div>
-</div>
-
-
-<div class="section">
-
-<h2>🎮 Gaming Tools</h2>
-
-<div class="grid">
-
-<div class="card" data-category="gaming">
-<div class="icon">🎮</div>
-<h3>PUBG Mobile</h3>
-<p>Official PUBG Mobile website.</p>
-<a href="https://www.pubgmobile.com/" target="_blank">Open PUBG</a>
-</div>
-
-<div class="card" data-category="gaming">
-<div class="icon">📶</div>
-<h3>Speed Test</h3>
-<p>Test your internet speed.</p>
-<a href="https://www.speedtest.net/" target="_blank">Start Test</a>
-</div>
-
-<div class="card" data-category="gaming">
-<div class="icon">⚡</div>
-<h3>Fast.com</h3>
-<p>Quick internet speed test.</p>
-<a href="https://fast.com/" target="_blank">Start Test</a>
-</div>
-
-<div class="card" data-category="gaming">
-<div class="icon">📱</div>
-<h3>Google Play</h3>
-<p>Find Android apps and games.</p>
-<a href="https://play.google.com/" target="_blank">Open Play Store</a>
-</div>
-
-</div>
-</div>
-
-
-<div class="section">
-
-<h2>🛠️ Useful Web Tools</h2>
-
-<div class="grid">
-
-<div class="card" data-category="web">
-<div class="icon">🔳</div>
-<h3>QR Code Generator</h3>
-<p>Create QR codes for links and text.</p>
-<a href="https://www.qrcode-monkey.com/" target="_blank">Create QR</a>
-</div>
-
-<div class="card" data-category="web">
-<div class="icon">🔐</div>
-<h3>Password Generator</h3>
-<p>Generate strong passwords.</p>
-<a href="https://www.calculator.net/password-generator.html" target="_blank">Generate</a>
-</div>
-
-<div class="card" data-category="web">
-<div class="icon">🔗</div>
-<h3>URL Shortener</h3>
-<p>Shorten long links.</p>
-<a href="https://tinyurl.com/" target="_blank">Shorten URL</a>
-</div>
-
-<div class="card" data-category="web">
-<div class="icon">🧮</div>
-<h3>Calculator</h3>
-<p>Online calculator.</p>
-<a href="https://www.calculator.net/" target="_blank">Open Calculator</a>
-</div>
-
-<div class="card" data-category="web">
-<div class="icon">📏</div>
-<h3>Unit Converter</h3>
-<p>Convert common units.</p>
-<a href="https://www.convertunits.com/" target="_blank">Convert Units</a>
-</div>
-
-<div class="card" data-category="web">
-<div class="icon">🖼️</div>
-<h3>Background Remover</h3>
-<p>Remove image backgrounds.</p>
-<a href="https://www.remove.bg/" target="_blank">Open Tool</a>
-</div>
-
-</div>
-</div>
-
-
-<div class="section">
-
-<h2>📥 Downloads</h2>
-
-<div class="grid">
-
-<div class="card" data-category="downloads">
-<div class="icon">📦</div>
-<h3>My APK</h3>
-<p>Your own Android application.</p>
-<a href="#" onclick="comingSoon();return false;">Coming Soon</a>
-</div>
-
-<div class="card" data-category="downloads">
-<div class="icon">📁</div>
-<h3>My Files</h3>
-<p>Your own downloadable files.</p>
-<a href="#" onclick="comingSoon();return false;">Coming Soon</a>
-</div>
-
-</div>
-</div>
-
-
-<div class="section">
-
-<h2>🔗 Important Links</h2>
-
-<div class="grid">
-
-<div class="card" data-category="links">
-<div class="icon">💻</div>
-<h3>GitHub</h3>
-<p>Manage your repositories.</p>
-<a href="https://github.com/" target="_blank">Open GitHub</a>
-</div>
-
-<div class="card" data-category="links">
-<div class="icon">▲</div>
-<h3>Vercel</h3>
-<p>Deploy your websites.</p>
-<a href="https://vercel.com/" target="_blank">Open Vercel</a>
-</div>
-
-<div class="card" data-category="links">
-<div class="icon">🎨</div>
-<h3>Canva</h3>
-<p>Create graphics and designs.</p>
-<a href="https://www.canva.com/" target="_blank">Open Canva</a>
-</div>
-
-<div class="card" data-category="links">
-<div class="icon">☁️</div>
-<h3>Google Drive</h3>
-<p>Access your cloud files.</p>
-<a href="https://drive.google.com/" target="_blank">Open Drive</a>
-</div>
-
-</div>
-</div>
-
-
-<div id="noresult" class="noresult">
-😕 No tool found.
-</div>
-
-</main>
-
-
-<footer>
-© 2026 Mohsin Toolkit
-</footer>
-
-
-<script>
-
-function searchTools(){
-
-let input=document
-.getElementById("search")
-.value
-.toLowerCase()
-.trim();
-
-let cards=document
-.querySelectorAll(".card");
-
-let found=0;
-
-cards.forEach(card=>{
-
-let text=card.innerText.toLowerCase();
-
-if(text.includes(input)){
-card.style.display="block";
-found++;
-}else{
-card.style.display="none";
-}
-
-});
-
-document.getElementById("noresult").style.display=
-found===0 ? "block" : "none";
-
-}
-
-
-function filterTools(category){
-
-let cards=document.querySelectorAll(".card");
-
-let found=0;
-
-cards.forEach(card=>{
-
-if(category==="all" ||
-card.dataset.category===category){
-
-card.style.display="block";
-found++;
-
-}else{
-
-card.style.display="none";
-
-}
-
-});
-
-document.getElementById("search").value="";
-
-document.getElementById("noresult").style.display=
-found===0 ? "block" : "none";
-
-}
-
-
-function comingSoon(){
-
-alert("📥 Your own download link will be added here soon.");
-
-}
-
-
-/* PWA INSTALL */
-
-let deferredPrompt;
-
-const installBtn=
-document.getElementById("installBtn");
-
-window.addEventListener(
-"beforeinstallprompt",
-(event)=>{
-
-event.preventDefault();
-
-deferredPrompt=event;
-
-installBtn.style.display="block";
-
-installBtn.addEventListener(
-"click",
-async ()=>{
-
-if(!deferredPrompt) return;
-
-deferredPrompt.prompt();
-
-const result=
-await deferredPrompt.userChoice;
-
-deferredPrompt=null;
-
-installBtn.style.display="none";
-
-});
-
-});
-
-
-window.addEventListener(
-"appinstalled",
-()=>{
-
-installBtn.style.display="none";
-
-});
-
-
-/* SERVICE WORKER */
-
-if("serviceWorker" in navigator){
-
-window.addEventListener(
-"load",
-()=>{
-
-navigator.serviceWorker
-.register("/sw.js")
-.then(()=>console.log("PWA ready"))
-.catch(error=>
-console.log("Service Worker error:",error)
-);
-
-});
-
-}
-
-</script>
-
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mohsin Toolkit home">
+      <span class="brand-mark">M<span>✦</span></span>
+      <span><strong>Mohsin<span class="brand-accent">Toolkit</span></strong><small>YOUR DIGITAL WORKSPACE</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button>
+      <button class="icon-btn" id="favoritesBtn" title="Show favorites" aria-label="Show favorites">♡</button>
+      <button class="install-btn" id="installBtn" hidden>＋ Install App</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> THE SMART TOOLKIT · VERSION 2.0</div>
+      <h1>Everything you need.<br><span>One powerful hub.</span></h1>
+      <p class="hero-copy">Discover useful apps, AI services and everyday utilities — all organized in one clean workspace.</p>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search apps, tools and categories..." autocomplete="off" aria-label="Search tools">
+        <kbd> / </kbd>
+        <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="hero-meta"><span>✦ Curated shortcuts</span><span>◈ Handy utilities</span><span>⌁ Installable PWA</span></div>
+    </section>
+
+    <section class="quick-stats" aria-label="Toolkit highlights">
+      <div><strong id="toolCount">—</strong><span>TOOLS & LINKS</span></div>
+      <div><strong>06</strong><span>COLLECTIONS</span></div>
+      <div><strong>24/7</strong><span>READY TO USE</span></div>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" data-filter="all"><span>▦</span> All tools <b id="allCount">0</b></button>
+        <button class="nav-item" data-filter="apps"><span>▣</span> Apps</button>
+        <button class="nav-item" data-filter="ai"><span>✧</span> AI tools</button>
+        <button class="nav-item" data-filter="web"><span>⌘</span> Web utilities</button>
+        <button class="nav-item" data-filter="gaming"><span>◉</span> Gaming</button>
+        <button class="nav-item" data-filter="downloads"><span>⇩</span> Downloads</button>
+        <button class="nav-item" data-filter="links"><span>↗</span> Quick links</button>
+        <div class="side-divider"></div>
+        <button class="nav-item" id="sideFavorites"><span>♡</span> Favorites</button>
+        <div class="side-note"><span class="note-icon">✦</span><strong>Made to be useful.</strong><p>A personal collection of practical digital resources.</p></div>
+      </aside>
+
+      <div class="content-area">
+        <div class="content-heading">
+          <div><div class="eyebrow small-eyebrow">YOUR COLLECTION</div><h2 id="sectionTitle">Explore tools</h2><p id="sectionDescription">A hand-picked set of useful destinations and utilities.</p></div>
+          <div class="view-toggle"><button class="view-btn selected" id="gridView" aria-label="Grid view">▦</button><button class="view-btn" id="listView" aria-label="List view">☷</button></div>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="apps">Apps</button>
+          <button class="chip" data-filter="ai">AI</button>
+          <button class="chip" data-filter="web">Web tools</button>
+          <button class="chip" data-filter="gaming">Gaming</button>
+          <button class="chip" data-filter="downloads">Downloads</button>
+          <button class="chip" data-filter="links">Links</button>
+        </div>
+        <div class="tool-grid" id="toolGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No matching tools</h3><p>Try another search term or category.</p><button class="secondary-btn" id="resetFilters">Show all tools</button></div>
+
+        <section class="built-in">
+          <div class="built-in-head"><div><div class="eyebrow small-eyebrow">BUILT RIGHT IN</div><h2>Mini utilities</h2><p>Quick tasks without leaving your toolkit.</p></div><span class="built-tag">NO SIGN-UP</span></div>
+          <div class="utility-grid">
+            <article class="utility-card"><div class="utility-icon purple">⌗</div><h3>Text tools</h3><p>Change text case and count characters.</p><textarea id="textInput" placeholder="Type or paste your text..."></textarea><div class="utility-actions"><button class="mini-btn" data-case="upper">UPPERCASE</button><button class="mini-btn" data-case="lower">lowercase</button><button class="mini-btn" data-case="title">Title Case</button></div><div class="utility-result" id="textStats">0 characters · 0 words</div></article>
+            <article class="utility-card"><div class="utility-icon blue">⌘</div><h3>JSON formatter</h3><p>Validate and format JSON in your browser.</p><textarea id="jsonInput" placeholder='{"hello":"world"}'></textarea><div class="utility-actions"><button class="mini-btn primary-mini" id="formatJson">FORMAT JSON</button><button class="mini-btn" id="minifyJson">MINIFY</button></div><div class="utility-result" id="jsonStatus">Ready</div></article>
+            <article class="utility-card"><div class="utility-icon green">⇄</div><h3>Unit converter</h3><p>Convert common length units.</p><div class="convert-row"><input id="unitValue" type="number" value="1" aria-label="Value"><select id="unitFrom" aria-label="From unit"><option value="m">Meters</option><option value="km">Kilometers</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="ft">Feet</option></select></div><div class="convert-row"><span class="to-label">TO</span><select id="unitTo" aria-label="To unit"><option value="km">Kilometers</option><option value="m">Meters</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="ft">Feet</option></select></div><div class="convert-result" id="unitResult">0.001 km</div></article>
+            <article class="utility-card"><div class="utility-icon orange">▤</div><h3>Password generator</h3><p>Create a random password locally on this device.</p><div class="password-output"><input id="passwordOutput" readonly aria-label="Generated password" placeholder="Your password"><button id="copyPassword" title="Copy password">▢</button></div><div class="range-row"><label for="passwordLength">Length <b id="lengthValue">18</b></label><input type="range" min="8" max="40" value="18" id="passwordLength"></div><div class="utility-actions"><button class="mini-btn primary-mini" id="generatePassword">GENERATE</button></div><div class="utility-result" id="passwordStatus">Generated locally · never uploaded</div></article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">M<span>✦</span> Mohsin Toolkit</div><p>Designed and developed by <strong>Mohsin Khan</strong>.</p><div class="footer-links"><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top" id="backTop">Back to top ↑</a></div><small>© <span id="year"></span> Mohsin Toolkit · Version 2.0.0</small></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
 </body>
 </html>
